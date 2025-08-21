@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments of Polygamy</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d35400;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .commandments-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .commandment-item {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .commandment-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .commandment-number {
+            font-weight: bold;
+            color: #c0392b;
+            display: inline-block;
+            width: 25px;
+        }
+        
+        .summary-section {
+            background-color: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .click-hint {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga 10 Utos ng Poligamiya</h1>
+        
+        <ul class="commandments-list">
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">1.</span> 
+                Matapos ang Total Thyroidectomy, iwan na ang Ex Monogamiya at Ex Bigamiya
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">2.</span> 
+                Babalikan pa ba sila? Hindi na! Move on nalang dito tayo sa Poligamiya
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">3.</span> 
+                Maraming isda sa dagat, kaya kapag nag-regret si ex, kalimutan natin sila
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">4.</span> 
+                Sila tangá, masaya na tayo sa bagong sila
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">5.</span> 
+                Para bagong taon, bagong ex - utak ang problema para si puso hindi makamove on
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">6.</span> 
+                Kapag nangaliwa na tayo, ipikot natin si ex - ano hindi makamove on kapag sya nakipagbreak?
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">7.</span> 
+                Iwan na si ex, hanap ako iba - kung hahabulin si ex ulitin lang nya yung break
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">8.</span> 
+                Sila tangá, mahal ko sina Third Party Rebound Poligamiya
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">9.</span> 
+                Kaya hindi ko mahal sina Ex Monogamiya at Ex Bigamiya dahil past is past
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">10.</span> 
+                Huwag na tayong umuusig sa nakaraan, maging bukas tayo sa mga bagong oportunidad
+            </li>
+        </ul>
+        
+        <div class="summary-section" onclick="speakText(summaryText)">
+            <strong>Pinalalawak na Balita:</strong><br>
+            Ang poligamiya ay isang paraan upang lumampas sa nakaraang relasyon. Hindi na natin pinapansin ang mga ex-monogamiya at ex-bigamiya dahil ang nakaraan ay nakaraan. Maghanap ka ng mas masarap na pagkain sa dagat, huwag mo na silang habulin. Lumipat ka na sa mga bagong opsyon at sundin ang iyong puso!
+        </div>
+        
+        <p class="click-hint">* Click any commandment or summary to hear the Tagalog AI voice *</p>
+    </div>
+
+    <script>
+        // Summary text variable
+        const summaryText = "Pinalalawak na Balita: Ang poligamiya ay isang paraan upang lumampas sa nakaraang relasyon. Hindi na natin pinapansin ang mga ex-monogamiya at ex-bigamiya dahil ang nakaraan ay nakaraan. Maghanap ka ng mas masarap na pagkain sa dagat, huwag mo na silang habulin. Lumipat ka na sa mga bagong opsyon at sundin ang iyong puso!";
+        
+        // Function to speak text using Web Speech API
+        function speakText(text) {
+            // Cancel previous speech if any
+            window.speechSynthesis.cancel();
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to Filipino/Tagalog
+            utterance.lang = 'tl-PH';
+            
+            // Optional: Adjust speaking rate and pitch for better sound
+            utterance.rate = 0.9;  // Slightly slower for clarity
+            utterance.pitch = 1.1; // Slightly higher pitch
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Initialize speech synthesis on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Page loaded. Click on any commandment or summary to hear the AI voice.");
+        });
+    </script>
+</body>
+</html>
